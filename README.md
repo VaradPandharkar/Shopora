@@ -115,3 +115,22 @@ Change the default credentials and configure a secure `JWT_SECRET` before produc
 - Improved product filtering
 - Enhanced user experience
 - Performance optimization
+
+- ## Getting Started
+
+### Prerequisites
+- Node.js
+- npm
+- Git
+
+### Installation
+
+1. Clone the repository.
+2. Install dependencies.
+3. Configure environment variables.
+4. Start the development server.
+
+### Development
+
+Run the frontend and backend using
+the commands provided in their respective directories.
