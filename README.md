@@ -1,94 +1,103 @@
-# Shopora Full-Stack E-Commerce Web Application
+# Shopora – Full-Stack E-Commerce Web Application
 
-A complete full-stack e-commerce web application built with **React + Vite**, **Node.js + Express**, and **SQLite (`node:sqlite`)**.
+A modern, responsive e-commerce platform built with React, Node.js, Express, and SQLite. Shopora provides a complete online shopping experience with product management, secure authentication, cart functionality, order processing, and an admin dashboard.
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white](https://img.shields.io/badge/Node.js-339933?style=for-the-badge\&logo=node.js\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white](https://img.shields.io/badge/Express-000000?style=for-the-badge\&logo=express\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)" /> \</p>
+
+## Features
+
+- User registration, login and JWT authentication.
+- Product browsing, search, filtering and sorting.
+- Shopping cart and checkout system.
+- Order history and cancellation.
+- Admin dashboard for product, inventory and order management.
+- Customer management and revenue overview.
+- Responsive UI with product image galleries.
+- Indian Rupee (₹) pricing and discount support.
+
+## Tech Stack
+
+- **Frontend:** React, Vite, JavaScript, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** SQLite (`node:sqlite`)
+- **Authentication:** JWT
+- **API:** RESTful APIs
 
 ## Project Structure
 
 ```text
-├── package.json              # Root scripts for running, building, seeding, and testing
+Shopora/
 ├── backend/
 │   ├── src/
-│   │   ├── app.js            # Express app configuration and middleware
-│   │   ├── server.js         # HTTP server entry point
-│   │   ├── config.js         # Environment configuration
-│   │   ├── db/               # SQLite connection, relational schema, and idempotent seed
-│   │   ├── middleware/       # JWT auth, admin role check, and error handling
-│   │   ├── validators/       # Request payload validation
-│   │   ├── controllers/      # Auth, products, cart, and order handlers
-│   │   └── routes/           # REST API route definitions
+│   │   ├── controllers/
+│   │   ├── routes/
+│   │   ├── middleware/
+│   │   ├── validators/
+│   │   └── db/
 │   └── tests/
-│       └── api.test.js       # Integration test suite
-└── frontend/
-    ├── public/images/        # Local product and campaign photography
-    └── src/
-        ├── api/              # API fetch client with JWT support
-        ├── context/          # AuthContext and DB-backed CartContext
-        ├── components/       # Navbar, ProductCard, ProtectedRoute, Alert
-        ├── pages/            # Catalog, Product Detail, Login, Register, Cart, Checkout, Orders, Admin
-        └── styles/           # Responsive CSS design system
+├── frontend/
+│   ├── public/images/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── context/
+│       ├── pages/
+│       └── styles/
+├── package.json
+└── README.md
 ```
 
 ## Getting Started
 
-1. **Install dependencies:**
-   ```bash
-   npm run install:all
-   ```
+**1. Clone the repository**
 
-2. **Run in development mode (API + Vite frontend):**
-   ```bash
-   npm run dev
-   ```
-   - Frontend: `http://localhost:5173`
-   - Backend API: `http://localhost:5000/api`
+```bash
+git clone https://github.com/VaradPandharkar/Shopora.git
+cd Shopora
+```
 
-3. **Build for production and run single server:**
-   ```bash
-   npm run build
-   npm start
-   ```
+**2. Install dependencies**
 
-4. **Run automated backend integration tests:**
-   ```bash
-   npm test
-   ```
+```bash
+npm run install:all
+```
 
-- **15 Seeded INR Products**: Local studio and lifestyle photography with multi-image galleries, MRP discount pricing, and collection sections (`Featured`, `New Arrival`, `Popular`).
-- **Indian Rupee (INR) Formatting**: All prices, carts, checkouts, and admin revenue totals formatted in `₹` (`en-IN`).
-- **Customer accounts**: Registration, login, profile editing, cart and order history, with eligible order cancellation.
-- **Admin tools**: Product and inventory management, order processing, and registered-user directory.
-- **Categories**: Derived from product records; add or change categories through the existing product editor without a separate category table.
+**3. Start the application**
 
-## Default Admin Account
+```bash
+npm run dev
+```
 
-For local development, the database seeds an administrator account on first run (override via `ADMIN_EMAIL` / `ADMIN_PASSWORD` environment variables):
+- Frontend: [http://localhost:5173](http://localhost:5173)
+- Backend: [http://localhost:5000/api](http://localhost:5000/api)
+
+**4. Build and test**
+
+```bash
+npm run build
+npm test
+```
+
+## Default Admin Credentials
+
+For local development:
+
 - **Email:** `admin@shopora.com`
 - **Password:** `Admin123!`
 
-For production, set `JWT_SECRET` to a secret of at least 32 characters and set `ADMIN_PASSWORD` to a unique password of at least 12 characters. The server and seed command refuse to run in production without these values. Use a fresh `DB_PATH` for production; seeding deliberately does not reset existing admin accounts.
+Change the default credentials and configure a secure `JWT_SECRET` before production deployment. Never upload environment files or secrets to GitHub.
 
-Checkout supports a separate billing address; older order records are migrated additively and use the shipping address as their billing address.
+## Author
 
-## Core REST API Endpoints
+**Varad Pandharkar**
 
-- `POST /api/auth/register` — Register customer account
-- `POST /api/auth/login` — Authenticate and receive JWT
-- `GET /api/auth/me` — Get current authenticated user
-- `PUT /api/auth/me` — Update current user's name and email
-- `GET /api/users` — Admin: list registered users (without password data)
-- `GET /api/products` — List, search, filter, and sort products
-- `GET /api/products/:id` — Get single product details
-- `POST /api/products` — Admin: create product
-- `PUT /api/products/:id` — Admin: update product
-- `DELETE /api/products/:id` — Admin: delete product
-- `GET /api/cart` — Get authenticated user's cart
-- `POST /api/cart` — Add product to cart
-- `PUT /api/cart/:productId` — Update cart item quantity
-- `DELETE /api/cart/:productId` — Remove item from cart
-- `DELETE /api/cart` — Clear cart
-- `POST /api/orders` — Place order from cart (transactional stock deduction)
-- `GET /api/orders/my` — Get authenticated user's orders
-- `GET /api/orders` — Admin: list all customer orders
-- `GET /api/orders/:id` — Get order details (owner or admin)
-- `PATCH /api/orders/:id/cancel` — Cancel an eligible owned order and restore stock
-- `PATCH /api/orders/:id/status` — Admin: update order status
+- GitHub: [VaradPandharkar](https://github.com/VaradPandharkar)
+- LinkedIn: linkedin.com/in/varad-pandharkar-560661370/
+
+---
+
+\<p align="center">
+&#x20; Built with ❤️ using React, Node.js, Express & SQLite.
+&#x20; \<br/>
+&#x20; \<strong>Shopora – Shop Smart. Shop Simple.\</strong>
+\</p>
