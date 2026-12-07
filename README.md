@@ -110,3 +110,8 @@ Change the default credentials and configure a secure `JWT_SECRET` before produc
   <strong>Shopora – Shop Smart. Shop Simple.</strong>
 </p>
 
+## Future Improvements
+
+- Improved product filtering
+- Enhanced user experience
+- Performance optimization
