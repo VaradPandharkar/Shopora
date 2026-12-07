@@ -103,8 +103,10 @@ Change the default credentials and configure a secure `JWT_SECRET` before produc
 
 ---
 
-\<p align="center">
-&#x20; Built with ❤️ using React, Node.js, Express & SQLite.
-&#x20; \<br/>
-&#x20; \<strong>Shopora – Shop Smart. Shop Simple.\</strong>
-\</p>
+
+<p align="center">
+  Built with ❤️ using React, Node.js, Express & SQLite.
+  <br/>
+  <strong>Shopora – Shop Smart. Shop Simple.</strong>
+</p>
+
