@@ -134,3 +134,6 @@ Change the default credentials and configure a secure `JWT_SECRET` before produc
 
 Run the frontend and backend using
 the commands provided in their respective directories.
+
+## Development
+This project is actively maintained and improved.
